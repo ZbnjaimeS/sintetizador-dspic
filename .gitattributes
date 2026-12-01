@@ -1,0 +1,22 @@
+* text=auto
+
+# Código y documentación
+*.c       text eol=lf
+*.h       text eol=lf
+*.py      text eol=lf
+*.md      text eol=lf
+*.csv     text eol=lf
+
+# Altium: documentos binarios, proyecto en texto con fin de línea de Windows
+*.SchDoc  binary
+*.PcbDoc  binary
+*.SchLib  binary
+*.PcbLib  binary
+*.IntLib  binary
+*.PrjPcb  text eol=crlf
+*.OutJob  text eol=crlf
+
+# Otros binarios
+*.pdf     binary
+*.png     binary
+*.jpg     binary

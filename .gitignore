@@ -1,0 +1,35 @@
+# --- MPLAB X / XC-DSC ---
+**/nbproject/private/
+**/nbproject/Makefile-*.mk
+**/nbproject/Package-*.bash
+**/build/
+**/dist/
+**/debug/
+**/.generated_files/
+*.o
+*.d
+*.elf
+*.map
+*.hex
+*.cof
+
+# --- Altium Designer ---
+**/History/
+**/__Previews/
+**/Project Logs for */
+**/Project Outputs for */
+*.SchDocPreview
+*.PcbDocPreview
+*.PrjPcbStructure
+*.$$$
+~$*
+
+# --- Python (scripts de diagnóstico) ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
+desktop.ini

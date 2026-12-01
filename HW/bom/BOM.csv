@@ -1,0 +1,20 @@
+Bloque,Componente,Cantidad,Notas,Precio aprox.
+Teclado,74HC4051 (DIP-16),2,"Multiplexores analógicos de 8 canales, junto a los electrodos","1,5 €"
+Teclado,Zócalo DIP-16,2,Opcional,"0,5 €"
+Teclado,Condensador cerámico 100 nF,2,Desacoplo de cada multiplexor,"0,2 €"
+Teclado,Recorte de PCB virgen de doble cara,1,"16 teclas, tira de masa y plano trasero a GND",Del laboratorio
+Teclado,Cinta aislante o lámina de acetato,1,"Cubierta de 0,1-1 mm sobre las teclas",1-2 €
+Salida,"Transistor BC337, o Darlington BC517 si el potenciómetro es de 10 kΩ o más",1,Seguidor de emisor,"0,3 €"
+Salida,Potenciómetro de 3 pines,1,Volumen; mínimo 1 kΩ,Del laboratorio
+Salida,"Resistencias de mezcla (≈ Rpot/10, mínimo 220 Ω)",2,Suman las dos voces antes del potenciómetro,"0,1 €"
+Salida,"Resistencia 10-15 Ω, 1 W",1,Limita la corriente del altavoz,"0,3 €"
+Salida,Diodo 1N4148 o 1N5819,1,Protección frente al pico inductivo del altavoz,"0,1 €"
+Salida,"Electrolítico 220-470 µF, ≥10 V",1,Reserva de +5V junto al transistor,"0,3 €"
+Salida,"Altavoz 8 Ω, 1-2 W, 40-50 mm",1,,2-3 €
+Salida,Zumbador piezoeléctrico pasivo + resistencia de 100 Ω,1 + 1,Opcional: pruebas del firmware antes de montar la etapa,1 €
+Montaje,"Placa perforada de una cara, ~10×15 cm",2,Una para multiplexores; otra para la etapa de salida,4-6 €
+Montaje,"Tira de pines macho 2,54 mm",1,Conexión entre placas,"0,5 €"
+Montaje,Cables dupont macho-macho y macho-hembra,1 juego,PH2 es hembra,3 €
+Montaje,Cable rígido fino de colores,1 juego,Cables del altavoz trenzados,2-3 €
+Montaje,Cable micro-USB,1,Alimentación y UART,
+Montaje,Alcohol isopropílico,1,Limpieza del flux tras soldar,2 €
