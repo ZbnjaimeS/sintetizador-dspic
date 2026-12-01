@@ -29,6 +29,28 @@ flowchart LR
     F -->|UART / USB| P["PC"]
 ```
 
+## Módulos del dsPIC que se usan
+
+| Módulo | Para qué se usa |
+| --- | --- |
+| Oscilador + PLL | Reloj del sistema: resonador de 4 MHz → 70 MIPS |
+| Output Compare (OC1, OC2) | Generación de las notas: voz principal con tres timbres (OC1) y bajo (OC2) |
+| Output Compare (OC3, opcional) | Temporización exacta de la carga del CTMU, sin pin de salida |
+| CTMU | Fuente de corriente para medir la capacidad de las teclas |
+| ADC1 | Conversión de la tensión de cada tecla (12 bits) |
+| DMA | Adquisición del teclado, envío por UART y arpegio |
+| UART1 | Comunicación con el PC por el USB de la placa |
+| Timer1 | Tick de 1 ms: barrido del teclado y tareas periódicas |
+| Timer2 | Reloj de los Output Compare |
+| Timer3 (opcional) | Paso del arpegio |
+| PPS | Asignación de OC1, OC2 y UART1 a sus pines |
+| Puertos de E/S | Selección de los multiplexores y LED1 |
+| Controlador de interrupciones | Prioridades del tick, el DMA y la UART |
+| Memoria flash (PSV) | Tablas de periodos de las notas y melodías |
+| Watchdog | Recuperación ante bloqueos en la versión final |
+
+No se usan I2C, SPI, CAN ni los amplificadores operacionales internos.
+
 ## Cómo se genera el sonido: PWM modulado en frecuencia
 
 El dsPIC no tiene DAC, así que en lugar de "dibujar" una onda se aprovecha el PWM de otra forma: **el periodo del PWM es directamente el periodo de la nota.** Lo que sale por el pin ya es la nota, como una onda de pulsos.

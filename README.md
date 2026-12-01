@@ -11,6 +11,8 @@ Sintetizador monofónico con teclado capacitivo de 16 teclas sobre la placa de p
 - **Extras:** arpegio por DMA y modo secuenciador para reproducir melodías guardadas en flash.
 - **Información al usuario** por UART (USB de la placa) y LED1.
 
+**Módulos del dsPIC utilizados:** oscilador + PLL, Output Compare (OC1, OC2 y OC3 opcional), CTMU, ADC1, DMA, UART1, Timer1, Timer2 y Timer3 (opcional), PPS, puertos de E/S, interrupciones, PSV y watchdog. El detalle de qué hace cada uno está en el [resumen técnico](Docs/resumen-tecnico.md#módulos-del-dspic-que-se-usan).
+
 ## Estructura del repositorio
 
 ```
