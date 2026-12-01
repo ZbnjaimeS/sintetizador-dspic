@@ -20,7 +20,7 @@ sintetizador-dspic/
 └── Docs/    Documentación, registro de pruebas y material para la memoria
 ```
 
-Cada carpeta tiene su propio README con el detalle.
+Cada carpeta tiene su propio README con el detalle. Para una visión general de cómo funciona, empieza por el [resumen técnico](Docs/resumen-tecnico.md).
 
 ## Conexiones con la placa de prácticas (conector PH2)
 

@@ -2,6 +2,7 @@
 
 | Archivo / carpeta | Contenido |
 | --- | --- |
+| `resumen-tecnico.md` | Resumen técnico del proyecto para la clase |
 | `pruebas/registro-pruebas.md` | Registro de las pruebas del teclado capacitivo y de la etapa de salida |
 | `memoria/` | Material para la memoria y la presentación (capturas, fotos, diagramas) |
 
