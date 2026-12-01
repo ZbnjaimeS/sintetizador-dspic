@@ -6,9 +6,21 @@ Todo el hardware externo se monta en placa perforada y en un recorte de PCB virg
 
 | Carpeta | Qué va dentro |
 | --- | --- |
-| `altium/` | Proyecto de Altium Designer con el esquemático |
+| `altium/` | Proyecto de Altium Designer: solo esquemático, sin PCB |
 | `teclado/` | Medidas y guía de fabricación de la placa de teclas |
 | `bom/` | Lista de materiales (`BOM.csv`) |
+
+## Proyecto de Altium (solo esquemático)
+
+No se diseña ninguna PCB: se usan la placa del profesor, una placa perforada, el teclado en PCB virgen y cables con conectores. El proyecto de Altium sirve para documentar el circuito, comprobarlo y guiar el montaje.
+
+- Proyecto PCB (`.PrjPcb`) local, sin ningún `.PcbDoc`: el proyecto solo es el contenedor que permite compilar, pasar el ERC y exportar PDF y lista de materiales.
+- Los componentes no necesitan footprint. Los avisos de footprint ausente se pueden ignorar o desactivar en las opciones del proyecto.
+- La placa del profesor se representa solo con el conector PH2, sin dibujar el dsPIC.
+- Las conexiones entre placas (teclado, altavoz, PH2) se dibujan como conectores, para que el esquemático sirva también de guía de cableado.
+- Project Options → Options → Net Identifier Scope en **Global**, para que las etiquetas de red conecten entre hojas.
+- Salidas: PDF del esquemático (Smart PDF) en `Docs/memoria`. Si se exporta la lista de materiales desde Altium a `bom/`, pasa a ser la única fuente y se retira `BOM.csv`.
+- La distribución de la placa perforada se planifica fuera de Altium (papel cuadriculado o DIY Layout Creator) y se guarda en `HW/`.
 
 ## Esquemático: hojas previstas
 
