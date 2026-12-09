@@ -15,10 +15,42 @@ Firmware en C para el dsPIC33EP256GP502 de la placa de prácticas.
 
 | Carpeta | Qué va dentro |
 | --- | --- |
-| `sintetizador.X/` | Proyecto MPLAB X (a crear con MCC). Código propio en `codigos/app/`, como en las prácticas |
+| `SintetizadorTeclado.X/` | Proyecto MPLAB X + MCC (base: LAB6A). Código propio en `codigos/app/`, como en las prácticas |
 | `tools/` | Scripts de Python para el diagnóstico del teclado por UART |
 
 Las definiciones globales (por ejemplo, `FCY`) van en `definiciones_SW.h`, igual que en las prácticas. Las máquinas de estados siguen la convención de clase: `typedef enum` con el prefijo del tipo en cada estado y `default` siempre presente en el `switch`.
+
+## MISRA C:2012
+
+Todo el código propio (`main.c` y `codigos/app/`) sigue MISRA C:2012, con nombres y comentarios en castellano.
+
+**Ámbito:** el código generado por MCC (`mcc_generated_files/`) y las cabeceras del compilador (`xc.h`, `libpic30.h`) quedan fuera, por ser código de terceros.
+
+**Convenciones aplicadas:**
+
+- Tipos de `<stdint.h>`; constantes sin signo con sufijo `u` / `UL`.
+- Expresiones de control booleanas (`!= 0u`, `== 0u`), nunca un entero a secas.
+- Llaves en todos los cuerpos de `if`, `while` y `for`; `else` final en las cadenas `if ... else if`.
+- Un único `return` por función; bucle principal con `for (;;)` y sin código inalcanzable.
+- Prototipos con `(void)`; cada `.c` incluye su propio `.h`; lo que solo usa un archivo es `static`.
+- Sin modificar parámetros de función y sin `++`/`--` mezclados con otras operaciones en la misma expresión.
+- Esperas a hardware acotadas (por ejemplo, el fin de conversión del ADC), con valor de error si se agota el tiempo.
+- Comentarios en castellano solo con caracteres ASCII (sin tildes ni eñes) y sin `//` ni `/*` dentro de un comentario (regla 3.1): los separadores son `//--- Texto ---`.
+
+**Desviaciones documentadas:**
+
+| Regla | Motivo |
+| --- | --- |
+| 1.2 / Dir 1.1 (extensiones del lenguaje) | Acceso al hardware con las extensiones de XC16: campos de bits de los registros SFR, `__delay32()` y `__builtin_disable_interrupts()` / `__builtin_enable_interrupts()` |
+| Código de terceros | `mcc_generated_files/` no se modifica a mano ni se analiza |
+
+**Comprobación** con el addon MISRA de cppcheck (cubre buena parte de las reglas, no es una herramienta certificada):
+
+```
+cppcheck --addon=misra --std=c99 --platform=avr8 --enable=style,warning -I . main.c codigos/app/*.c
+```
+
+`--platform=avr8` hace que `int` sea de 16 bits, como en XC16. Último resultado: 0 infracciones (09/12/2026, prueba del CTMU).
 
 ## Configuración de partida (MCC)
 
