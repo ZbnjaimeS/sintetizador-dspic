@@ -20,37 +20,34 @@ Firmware en C para el dsPIC33EP256GP502 de la placa de prácticas.
 
 Las definiciones globales (por ejemplo, `FCY`) van en `definiciones_SW.h`, igual que en las prácticas. Las máquinas de estados siguen la convención de clase: `typedef enum` con el prefijo del tipo en cada estado y `default` siempre presente en el `switch`.
 
-## MISRA C:2012
+## Convenciones de código
 
-Todo el código propio (`main.c` y `codigos/app/`) sigue MISRA C:2012, con nombres y comentarios en castellano.
+**Nombres** (obligatorio, como en las prácticas):
 
-**Ámbito:** el código generado por MCC (`mcc_generated_files/`) y las cabeceras del compilador (`xc.h`, `libpic30.h`) quedan fuera, por ser código de terceros.
+| Elemento | Convención | Ejemplos |
+| --- | --- | --- |
+| Archivos | `AppModulo.c/.h`, más `definiciones_SW.h` y `VarGlobales` | `AppCTMU.c`, `AppLED.c` |
+| Funciones | Prefijo del módulo en mayúsculas + verbo en infinitivo | `CTMU_Inicializar()`, `LED_Tarea()` |
+| Rutinas de interrupción | `RSI_` + periférico | `RSI_TMR1()` |
+| Variables | camelCase en castellano | `contadorTicksLED1`, `numTicksLED1` |
+| Constantes (`#define`) | Mayúsculas con guion bajo y prefijo del módulo | `CTMU_CICLOS_CARGA`, `TICKS_LED1_FIN` |
+| Guardas de cabecera | Nombre del archivo en mayúsculas + `_H` | `APPCTMU_H` |
 
-**Convenciones aplicadas:**
+**Estilo:**
 
-- Tipos de `<stdint.h>`; constantes sin signo con sufijo `u` / `UL`.
-- Expresiones de control booleanas (`!= 0u`, `== 0u`), nunca un entero a secas.
-- Llaves en todos los cuerpos de `if`, `while` y `for`; `else` final en las cadenas `if ... else if`.
-- Un único `return` por función; bucle principal con `for (;;)` y sin código inalcanzable.
-- Prototipos con `(void)`; cada `.c` incluye su propio `.h`; lo que solo usa un archivo es `static`.
-- Sin modificar parámetros de función y sin `++`/`--` mezclados con otras operaciones en la misma expresión.
-- Esperas a hardware acotadas (por ejemplo, el fin de conversión del ADC), con valor de error si se agota el tiempo.
-- Comentarios en castellano solo con caracteres ASCII (sin tildes ni eñes) y sin `//` ni `/*` dentro de un comentario (regla 3.1): los separadores son `//--- Texto ---`.
+- Cabecera en cada archivo con título, autor, fecha, versión y descripción.
+- Separadores `//------...` entre funciones y `//--- Texto ---//` dentro de ellas; bucle principal con `while (1)`.
+- Comentarios en castellano, solo con caracteres ASCII (sin tildes ni eñes), para evitar problemas de codificación entre ordenadores.
+- Tipos de `<stdint.h>` (`uint8_t`, `uint16_t`...).
 
-**Desviaciones documentadas:**
+**Recomendado** (buenas prácticas tomadas de MISRA C:2012, no obligatorias):
 
-| Regla | Motivo |
-| --- | --- |
-| 1.2 / Dir 1.1 (extensiones del lenguaje) | Acceso al hardware con las extensiones de XC16: campos de bits de los registros SFR, `__delay32()` y `__builtin_disable_interrupts()` / `__builtin_enable_interrupts()` |
-| Código de terceros | `mcc_generated_files/` no se modifica a mano ni se analiza |
+- Llaves en todos los cuerpos de `if`, `while` y `for`, y comparaciones explícitas (`!= 0`) en las condiciones.
+- Cada `.c` incluye su propio `.h`; lo que solo usa un archivo, `static`.
+- Esperas a hardware acotadas, con valor de error si se agota el tiempo.
+- No modificar los parámetros de una función.
 
-**Comprobación** con el addon MISRA de cppcheck (cubre buena parte de las reglas, no es una herramienta certificada):
-
-```
-cppcheck --addon=misra --std=c99 --platform=avr8 --enable=style,warning -I . main.c codigos/app/*.c
-```
-
-`--platform=avr8` hace que `int` sea de 16 bits, como en XC16. Último resultado: 0 infracciones (09/12/2026, prueba del CTMU).
+El código generado por MCC (`mcc_generated_files/`) no se edita a mano.
 
 ## Configuración de partida (MCC)
 
