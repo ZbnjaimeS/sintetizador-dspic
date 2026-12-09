@@ -12,6 +12,8 @@
 *.map
 *.hex
 *.cof
+defmplabxtrace.log*
+mcc-manifest-autosave.yml
 
 # --- Altium Designer ---
 **/History/
