@@ -35,7 +35,25 @@ Las definiciones globales (por ejemplo, `FCY`) van en `definiciones_SW.h`, igual
 
 **Estilo:**
 
-- Cabecera en cada archivo con título, autor, fecha, versión y descripción.
+- Cabecera en cada archivo con título, autor, colaboradores (si los hay), fecha, versión y descripción:
+
+  ```c
+  /*==============================================================================
+   * Titulo: AppCTMU.c
+   * Autor: Jaime Espinosa
+   * Colaboradores: Nombre Apellido, Nombre Apellido
+   * Fecha: 09/12/2026
+   * Version: V0.1.0
+   * -----------------------------------------------------------------------------
+   * Descripcion:
+   *  ...
+   * -----------------------------------------------------------------------------
+   */
+  ```
+
+  - **Autor:** quien creó el archivo. No se cambia nunca.
+  - **Colaboradores:** quien modifica un archivo que no creó se añade al final de esta línea, con nombre y primer apellido, separados por comas y sin repetir. Si la línea no existe, se crea justo debajo de `Autor`. El autor no se repite aquí.
+  - Si el cambio lo hace una IA, pone el nombre de la persona del grupo que se lo pide, no el de la IA (ver `AGENTS.md` en la raíz del repo).
 - Separadores `//------...` entre funciones y `//--- Texto ---//` dentro de ellas; bucle principal con `while (1)`.
 - Comentarios en castellano, solo con caracteres ASCII (sin tildes ni eñes), para evitar problemas de codificación entre ordenadores.
 - Tipos de `<stdint.h>` (`uint8_t`, `uint16_t`...).
@@ -48,6 +66,18 @@ Las definiciones globales (por ejemplo, `FCY`) van en `definiciones_SW.h`, igual
 - No modificar los parámetros de una función.
 
 El código generado por MCC (`mcc_generated_files/`) no se edita a mano.
+
+## Versiones
+
+El firmware se numera `VX.Y.Z` (primera versión: `V0.1.0`).
+
+- **Commit:** el *summary* empieza por `FW - VX.Y.Z: `, por ejemplo `FW - V0.1.0: prueba de medida capacitiva con CTMU`.
+- **Cabeceras:** en cada versión se actualizan la fecha y la versión de `main.c` siempre, y del resto solo de los archivos modificados en esa versión (y `Colaboradores` si procede). Así la cabecera de cada archivo indica la última versión en la que cambió.
+- **Etiqueta:** cada versión se marca en git con `git tag vX.Y.Z` y `git push origin vX.Y.Z`.
+
+| Versión | Contenido |
+| --- | --- |
+| V0.1.0 | Prueba de medida capacitiva de un electrodo con el CTMU, envío por UART1 y LED de funcionamiento |
 
 ## Configuración de partida (MCC)
 

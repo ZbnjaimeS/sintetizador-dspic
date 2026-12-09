@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://www.netbeans.org/ns/project/1">
+    <type>com.microchip.mplab.nbide.embedded.makeproject</type>
+    <configuration>
+        <data xmlns="http://www.netbeans.org/ns/make-project/1">
+            <name>SintetizadorTeclado</name>
+            <name>LAB6A</name>
+            <name>LAB5B</name>
+            <name>LAB5A</name>
+            <name>LAB4B_JaimeEspinosa</name>
+            <name>LAB4B_JaimeEspinosa</name>
+            <name>LAB4A</name>
+            <name>LAB2B_JaimeEspinosa</name>
+            <name>LAB2A</name>
+            <creation-uuid>e7a5cef4-1d8a-4051-950e-b62e0176db72</creation-uuid>
+            <make-project-type>0</make-project-type>
+            <sourceEncoding>ISO-8859-1</sourceEncoding>
+            <make-dep-projects/>
+            <sourceRootList>
+                <sourceRootElem>codigos/app</sourceRootElem>
+            </sourceRootList>
+            <confList>
+                <confElem>
+                    <name>default</name>
+                    <type>2</type>
+                </confElem>
+            </confList>
+            <formatting>
+                <project-formatting-style>false</project-formatting-style>
+            </formatting>
+        </data>
+    </configuration>
+</project>
