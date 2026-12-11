@@ -78,6 +78,7 @@ El firmware se numera `VX.Y.Z` (primera versión: `V0.1.0`).
 | Versión | Contenido |
 | --- | --- |
 | V0.1.0 | Prueba de medida capacitiva de un electrodo con el CTMU, envío por UART1 y LED de funcionamiento |
+| V0.2.0 | Salida de audio por OC1 (PWM) en RB11/PH2-12 con Timer2 a 1:64. Notas desde el teclado del PC por UART1 (`a w s e d f t g y h u j k` = Do4 a Do5, espacio = silencio). Módulos `AppNotas`, `AppSalida` y `AppComunicaciones` |
 
 ## Configuración de partida (MCC)
 

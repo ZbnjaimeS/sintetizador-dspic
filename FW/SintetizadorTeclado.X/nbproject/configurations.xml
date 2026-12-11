@@ -10,6 +10,9 @@
         <itemPath>codigos/app/AppLED.h</itemPath>
         <itemPath>codigos/app/AppTMR1.h</itemPath>
         <itemPath>codigos/app/AppCTMU.h</itemPath>
+        <itemPath>codigos/app/AppNotas.h</itemPath>
+        <itemPath>codigos/app/AppSalida.h</itemPath>
+        <itemPath>codigos/app/AppComunicaciones.h</itemPath>
       </logicalFolder>
       <logicalFolder name="MCC Generated Files"
                      displayName="MCC Generated Files"
@@ -49,6 +52,9 @@
         <itemPath>codigos/app/VarGlobales.c</itemPath>
         <itemPath>codigos/app/AppTMR1.c</itemPath>
         <itemPath>codigos/app/AppCTMU.c</itemPath>
+        <itemPath>codigos/app/AppNotas.c</itemPath>
+        <itemPath>codigos/app/AppSalida.c</itemPath>
+        <itemPath>codigos/app/AppComunicaciones.c</itemPath>
       </logicalFolder>
       <logicalFolder name="MCC Generated Files"
                      displayName="MCC Generated Files"
